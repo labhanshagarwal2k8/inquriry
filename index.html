@@ -58,7 +58,57 @@ main{min-width:0;padding:26px 34px 50px;max-width:1600px;width:100%;margin:0 aut
 @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.topright{gap:6px}.search{width:125px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
-<body>
+<body style="overflow:hidden">
+
+<style>
+.login-gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 12% 10%,#f1eadb 0,transparent 32%),radial-gradient(circle at 88% 85%,#e8eee8 0,transparent 30%),#f7f7f3;display:grid;place-items:center;padding:28px;overflow:auto}
+.login-shell{width:min(100%,1000px);min-height:610px;display:grid;grid-template-columns:1.02fr .98fr;background:#fff;border:1px solid #e8e6df;border-radius:26px;overflow:hidden;box-shadow:0 30px 90px rgba(27,39,32,.12);animation:loginRise .55s cubic-bezier(.2,.8,.2,1) both}
+.login-brand-panel{background:linear-gradient(145deg,#17231f,#26342d);color:#f7f4eb;padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login-brand-panel:before,.login-brand-panel:after{content:"";position:absolute;border:1px solid rgba(214,184,121,.22);border-radius:50%;width:390px;height:390px;right:-190px;top:100px}.login-brand-panel:after{width:270px;height:270px;right:-130px;top:160px}
+.login-brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.login-mark{height:43px;width:43px;border:1px solid #bda16c;border-radius:13px;display:grid;place-items:center;color:#e2c88e;font-family:Georgia,serif;font-size:23px}.login-brand strong{font-size:15px;letter-spacing:.19em}.login-brand small{display:block;color:#c9b88f;font-size:9px;letter-spacing:.22em;margin-top:3px}
+.login-message{position:relative;z-index:1;max-width:380px}.login-kicker{color:#d8bd83;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.login-message h1{font-family:Georgia,serif;font-size:clamp(36px,4vw,51px);font-weight:400;line-height:1.08;letter-spacing:-.04em;margin:17px 0}.login-message p{color:#c5cec7;font-size:13px;line-height:1.8;max-width:340px}.login-foot{color:#aab6ad;font-size:10px;letter-spacing:.04em;position:relative;z-index:1}
+.login-form-panel{padding:48px clamp(26px,5vw,62px);display:flex;flex-direction:column;justify-content:center}.login-overline{font-size:10px;text-transform:uppercase;letter-spacing:.17em;color:#9b8354;font-weight:750}.login-title{font-size:27px;letter-spacing:-.045em;margin:8px 0 5px;color:#1d2923}.login-subtitle{font-size:12px;color:#818b84;margin:0 0 27px}.login-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f4f5f1;padding:4px;border-radius:11px;margin-bottom:23px}.login-tab{border:0;background:transparent;padding:10px 7px;border-radius:8px;color:#778179;font-size:11px;font-weight:700;transition:.2s}.login-tab.active{background:#fff;color:#25332b;box-shadow:0 2px 9px #1c2a2012}.login-field{margin-bottom:15px}.login-field label{display:block;font-size:11px;font-weight:700;color:#4e5b53;margin-bottom:7px}.login-field input{width:100%;height:46px;border:1px solid #e3e7e1;border-radius:10px;padding:0 13px;outline:none;background:#fff;color:#26342c;font-size:12px;transition:.2s}.login-field input:focus{border-color:#b99c63;box-shadow:0 0 0 3px #c9ad7220}.login-field input::placeholder{color:#aab2ac}.login-row{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#7e8981;margin:1px 0 19px}.login-check{display:flex;align-items:center;gap:7px}.login-check input{accent-color:#26352c}.login-text-button{border:0;background:transparent;color:#9b804b;font-size:10px;font-weight:700}.login-submit{width:100%;height:47px;border:0;border-radius:10px;background:#1d2b24;color:#fff;font-size:12px;font-weight:750;letter-spacing:.02em;box-shadow:0 8px 18px #1d2b2420;transition:.22s}.login-submit:hover{background:#2b3b32;transform:translateY(-2px);box-shadow:0 12px 22px #1d2b2428}.login-note{font-size:10px;color:#929b94;line-height:1.6;text-align:center;margin:17px 0 0}.login-divider{display:flex;align-items:center;gap:10px;color:#a3aaa4;font-size:9px;margin:19px 0}.login-divider:before,.login-divider:after{content:"";height:1px;background:#edf0eb;flex:1}.login-alert{display:none;padding:10px 12px;border-radius:9px;background:#f8f2e5;color:#816638;font-size:10px;line-height:1.5;margin:0 0 14px}.login-alert.show{display:block}.login-hidden{display:none!important}.login-demo-hint{background:#f7f7f3;border:1px solid #eceee8;padding:10px 12px;border-radius:9px;color:#7d867f;font-size:9px;line-height:1.55;margin-top:15px}
+@keyframes loginRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){.login-gate{padding:12px}.login-shell{grid-template-columns:1fr;min-height:0;border-radius:20px}.login-brand-panel{padding:23px 25px;min-height:180px}.login-message{margin-top:27px}.login-message h1{font-size:31px;margin:9px 0}.login-message p{display:none}.login-foot{display:none}.login-form-panel{padding:28px 25px 30px}.login-title{font-size:24px}}
+</style>
+<div class="login-gate" id="loginGate">
+ <div class="login-shell">
+  <section class="login-brand-panel">
+   <div class="login-brand"><div class="login-mark">N</div><div><strong>NUVORA</strong><small>FIELD SALES</small></div></div>
+   <div class="login-message"><div class="login-kicker">Sales intelligence platform</div><h1>Turn every conversation into an opportunity.</h1><p>One connected workspace for your team, territories and customer relationships. Move your sales forward with clarity.</p></div>
+   <div class="login-foot">© 2026 NUVORA TECHNOLOGIES · BUILT FOR AMBITION</div>
+  </section>
+  <section class="login-form-panel">
+   <div class="login-overline">Welcome back</div><h2 class="login-title">Sign in to your workspace</h2><p class="login-subtitle">Choose how you'd like to continue.</p>
+   <div class="login-tabs"><button class="login-tab active" id="emailTab" type="button" onclick="setLoginMode('email')">Email & password</button><button class="login-tab" id="mobileTab" type="button" onclick="setLoginMode('mobile')">Mobile & OTP</button></div>
+   <div class="login-alert" id="loginAlert" role="status"></div>
+   <form id="emailLoginForm">
+    <div class="login-field"><label for="loginEmail">Work email</label><input id="loginEmail" type="email" placeholder="you@company.com" autocomplete="username" required></div>
+    <div class="login-field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" minlength="6" required></div>
+    <div class="login-row"><label class="login-check"><input type="checkbox" id="rememberMe"> Keep me signed in</label><button class="login-text-button" type="button" onclick="showLoginAlert('Password recovery will be available after account authentication is connected.')">Forgot password?</button></div>
+    <button class="login-submit" type="submit">Sign in securely <span aria-hidden="true">→</span></button>
+   </form>
+   <form id="mobileLoginForm" class="login-hidden">
+    <div class="login-field"><label for="loginPhone">Mobile number</label><input id="loginPhone" type="tel" inputmode="tel" placeholder="+91 98765 43210" autocomplete="tel" required></div>
+    <div class="login-field login-hidden" id="otpField"><label for="loginOtp">One-time password (OTP)</label><input id="loginOtp" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP" autocomplete="one-time-code"></div>
+    <button class="login-submit" type="button" id="sendOtpButton" onclick="demoSendOtp()">Send verification code →</button>
+    <button class="login-submit login-hidden" type="submit" id="verifyOtpButton" style="margin-top:10px">Verify & sign in →</button>
+   </form>
+   <div class="login-demo-hint">Prototype preview: sign-in currently opens the dashboard locally. No credentials are checked and no SMS/email is sent. Real secure authentication will be connected before production use.</div>
+   <p class="login-note">Having trouble accessing your company workspace?<br>Contact your company administrator.</p>
+  </section>
+ </div>
+</div>
+<script>
+function setLoginMode(mode){const email=mode==='email';document.getElementById('emailLoginForm').classList.toggle('login-hidden',!email);document.getElementById('mobileLoginForm').classList.toggle('login-hidden',email);document.getElementById('emailTab').classList.toggle('active',email);document.getElementById('mobileTab').classList.toggle('active',!email);hideLoginAlert()}
+function showLoginAlert(message){const a=document.getElementById('loginAlert');a.textContent=message;a.classList.add('show')}
+function hideLoginAlert(){document.getElementById('loginAlert').classList.remove('show')}
+function demoEnter(){document.getElementById('loginGate').style.display='none';document.body.style.overflow='';}
+document.getElementById('emailLoginForm').addEventListener('submit',e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;demoEnter();toast('Demo sign-in successful. Connect authentication before production use.')});
+function demoSendOtp(){const phone=document.getElementById('loginPhone');if(!phone.reportValidity()||phone.value.trim().length<10){phone.setCustomValidity('Enter a valid mobile number');phone.reportValidity();phone.setCustomValidity('');return}document.getElementById('otpField').classList.remove('login-hidden');document.getElementById('verifyOtpButton').classList.remove('login-hidden');document.getElementById('sendOtpButton').textContent='Resend demo code';showLoginAlert('Demo mode only: use 123456 as the sample OTP. No SMS has been sent.');}
+document.getElementById('mobileLoginForm').addEventListener('submit',e=>{e.preventDefault();const otp=document.getElementById('loginOtp');if(otp.value.trim()!=='123456'){showLoginAlert('For this prototype, enter the sample OTP 123456.');return}demoEnter();toast('Demo OTP accepted. Real SMS verification is not connected.')});
+</script>
+
 <div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brandmark">N</div><div><div class="brandname">NUVORA</div><div class="brandtag">FIELD SALES</div></div></div>
